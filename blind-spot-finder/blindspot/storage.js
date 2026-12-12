@@ -6,7 +6,9 @@ function fileStore(file) {
     async save(db) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file + '.tmp', JSON.stringify(db)); fs.renameSync(file + '.tmp', file); } };
 }
 function restStore(url, key, table) {
-  const base = url.replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
+ 
+const base = url.replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, 'Content-Type': 'application/json' };
+
   return { kind: 'cloud database (' + new URL(url).host + ')',
     async load() {
       const r = await fetch(base + '?id=eq.1&select=data', { headers: H, signal: AbortSignal.timeout(15000) });
