@@ -1,0 +1,257 @@
+villageId,date,symptom,cases,channel
+2,2026-10-13,ORS sales,1,Pharmacy
+33,2026-10-14,Diarrhoea,1,PHC
+12,2026-10-15,Vomiting,1,ASHA
+36,2026-10-15,Diarrhoea,1,PHC
+1,2026-10-16,ORS sales,1,Pharmacy
+31,2026-10-16,Diarrhoea,1,PHC
+35,2026-10-16,Diarrhoea,1,PHC
+3,2026-10-17,Diarrhoea,1,ASHA
+19,2026-10-17,Diarrhoea,1,ASHA
+20,2026-10-17,Diarrhoea,1,ASHA
+31,2026-10-17,Vomiting,1,ASHA
+32,2026-10-17,Vomiting,1,PHC
+33,2026-10-17,ORS sales,1,Pharmacy
+1,2026-10-18,ORS sales,1,Pharmacy
+19,2026-10-18,ORS sales,1,Pharmacy
+26,2026-10-18,Diarrhoea,1,ASHA
+29,2026-10-18,Diarrhoea,1,PHC
+8,2026-10-19,Diarrhoea,1,PHC
+35,2026-10-19,Vomiting,1,PHC
+5,2026-10-20,Vomiting,1,PHC
+8,2026-10-20,ORS sales,1,Pharmacy
+8,2026-10-20,Diarrhoea,1,PHC
+13,2026-10-20,ORS sales,1,Pharmacy
+17,2026-10-21,Diarrhoea,1,ASHA
+23,2026-10-21,Diarrhoea,1,ASHA
+30,2026-10-21,Vomiting,1,ASHA
+31,2026-10-22,Diarrhoea,1,ASHA
+32,2026-10-22,Vomiting,1,ASHA
+17,2026-10-23,ORS sales,1,Pharmacy
+24,2026-10-23,Vomiting,1,PHC
+24,2026-10-23,Diarrhoea,1,ASHA
+26,2026-10-23,ORS sales,1,Pharmacy
+24,2026-10-24,Diarrhoea,1,PHC
+24,2026-10-24,Vomiting,1,ASHA
+24,2026-10-24,Fever,1,ASHA
+25,2026-10-24,Diarrhoea,1,PHC
+26,2026-10-24,Diarrhoea,1,ASHA
+26,2026-10-24,Vomiting,1,PHC
+30,2026-10-24,Fever,1,PHC
+19,2026-10-25,Diarrhoea,1,PHC
+21,2026-10-25,Vomiting,1,ASHA
+24,2026-10-25,ORS sales,1,Pharmacy
+24,2026-10-25,Vomiting,1,ASHA
+26,2026-10-25,Diarrhoea,1,PHC
+26,2026-10-25,Diarrhoea,1,ASHA
+30,2026-10-25,Diarrhoea,1,ASHA
+31,2026-10-25,Fever,1,PHC
+24,2026-10-26,Vomiting,1,PHC
+31,2026-10-26,Diarrhoea,1,PHC
+40,2026-10-26,Vomiting,1,ASHA
+12,2026-10-27,Fever,1,ASHA
+18,2026-10-27,Fever,1,ASHA
+24,2026-10-27,Diarrhoea,1,ASHA
+26,2026-10-27,Diarrhoea,1,ASHA
+27,2026-10-27,Diarrhoea,1,PHC
+28,2026-10-27,Vomiting,1,ASHA
+36,2026-10-27,Diarrhoea,1,ASHA
+40,2026-10-27,Diarrhoea,1,ASHA
+13,2026-10-28,Diarrhoea,1,PHC
+18,2026-10-28,Diarrhoea,1,PHC
+24,2026-10-28,Diarrhoea,1,ASHA
+24,2026-10-28,Vomiting,1,ASHA
+24,2026-10-28,Diarrhoea,2,PHC
+26,2026-10-28,Vomiting,1,ASHA
+26,2026-10-28,Diarrhoea,3,PHC
+40,2026-10-28,Vomiting,1,PHC
+24,2026-10-29,Fever,1,ASHA
+26,2026-10-29,Vomiting,1,PHC
+26,2026-10-29,Diarrhoea,2,ASHA
+26,2026-10-29,Diarrhoea,1,PHC
+27,2026-10-29,Fever,1,PHC
+8,2026-10-30,ORS sales,1,Pharmacy
+23,2026-10-30,Fever,1,PHC
+24,2026-10-30,Diarrhoea,1,PHC
+26,2026-10-30,Diarrhoea,2,PHC
+26,2026-10-30,Diarrhoea,1,ASHA
+26,2026-10-30,Vomiting,1,PHC
+33,2026-10-30,Diarrhoea,2,ASHA
+22,2026-10-31,Vomiting,1,ASHA
+24,2026-10-31,Vomiting,1,ASHA
+24,2026-10-31,Diarrhoea,1,PHC
+26,2026-10-31,Fever,1,ASHA
+26,2026-10-31,Diarrhoea,2,PHC
+40,2026-10-31,Vomiting,1,ASHA
+13,2026-11-01,Vomiting,1,PHC
+24,2026-11-01,Diarrhoea,1,ASHA
+24,2026-11-01,Vomiting,1,PHC
+26,2026-11-01,Vomiting,1,ASHA
+26,2026-11-01,Fever,1,PHC
+26,2026-11-01,Diarrhoea,1,PHC
+26,2026-11-01,ORS sales,1,Pharmacy
+26,2026-11-01,Diarrhoea,1,ASHA
+27,2026-11-01,ORS sales,1,Pharmacy
+5,2026-11-02,Diarrhoea,1,ASHA
+24,2026-11-02,Diarrhoea,1,ASHA
+26,2026-11-02,Diarrhoea,2,PHC
+35,2026-11-02,ORS sales,1,Pharmacy
+36,2026-11-02,ORS sales,1,Pharmacy
+24,2026-11-03,Diarrhoea,2,ASHA
+24,2026-11-03,Diarrhoea,1,PHC
+26,2026-11-03,Diarrhoea,1,PHC
+30,2026-11-03,Diarrhoea,1,ASHA
+35,2026-11-03,Fever,1,PHC
+2,2026-11-04,Diarrhoea,1,ASHA
+12,2026-11-04,ORS sales,1,Pharmacy
+24,2026-11-04,Diarrhoea,2,ASHA
+25,2026-11-04,Diarrhoea,1,ASHA
+26,2026-11-04,Fever,1,ASHA
+26,2026-11-04,Diarrhoea,2,ASHA
+26,2026-11-04,Vomiting,1,ASHA
+36,2026-11-04,Vomiting,1,PHC
+18,2026-11-05,Diarrhoea,1,PHC
+24,2026-11-05,ORS sales,2,Pharmacy
+24,2026-11-05,Diarrhoea,1,PHC
+8,2026-11-06,Diarrhoea,1,ASHA
+14,2026-11-06,Vomiting,1,ASHA
+27,2026-11-06,ORS sales,1,Pharmacy
+14,2026-11-07,Fever,1,PHC
+22,2026-11-07,Diarrhoea,1,ASHA
+22,2026-11-07,Diarrhoea,1,PHC
+2,2026-11-08,Diarrhoea,1,PHC
+21,2026-11-08,ORS sales,1,Pharmacy
+22,2026-11-08,Vomiting,1,PHC
+26,2026-11-08,Diarrhoea,1,PHC
+34,2026-11-08,Vomiting,1,ASHA
+6,2026-11-09,Diarrhoea,1,ASHA
+12,2026-11-09,Diarrhoea,1,PHC
+14,2026-11-09,Diarrhoea,1,ASHA
+14,2026-11-09,Fever,1,PHC
+38,2026-11-09,ORS sales,1,Pharmacy
+39,2026-11-09,Fever,1,ASHA
+1,2026-11-10,Vomiting,1,ASHA
+10,2026-11-10,Diarrhoea,1,PHC
+19,2026-11-10,ORS sales,1,Pharmacy
+20,2026-11-10,Diarrhoea,1,ASHA
+22,2026-11-10,Fever,1,ASHA
+22,2026-11-10,Vomiting,1,ASHA
+22,2026-11-10,Diarrhoea,1,ASHA
+5,2026-11-11,ORS sales,1,Pharmacy
+11,2026-11-11,Vomiting,1,PHC
+22,2026-11-11,Vomiting,1,PHC
+33,2026-11-11,Diarrhoea,1,PHC
+36,2026-11-11,ORS sales,1,Pharmacy
+14,2026-11-12,Fever,1,PHC
+22,2026-11-12,Diarrhoea,1,ASHA
+22,2026-11-12,ORS sales,1,Pharmacy
+28,2026-11-12,Vomiting,1,ASHA
+32,2026-11-12,Diarrhoea,1,ASHA
+14,2026-11-13,Diarrhoea,1,PHC
+22,2026-11-13,Vomiting,1,ASHA
+33,2026-11-13,Vomiting,1,PHC
+34,2026-11-13,Vomiting,1,ASHA
+14,2026-11-14,ORS sales,1,Pharmacy
+20,2026-11-14,Vomiting,1,ASHA
+26,2026-11-14,Diarrhoea,2,ASHA
+8,2026-11-15,Fever,1,ASHA
+14,2026-11-15,Diarrhoea,2,ASHA
+19,2026-11-15,Diarrhoea,1,ASHA
+26,2026-11-15,Diarrhoea,1,PHC
+34,2026-11-15,Vomiting,1,PHC
+13,2026-11-16,ORS sales,1,Pharmacy
+22,2026-11-16,Vomiting,1,ASHA
+25,2026-11-16,Diarrhoea,1,PHC
+26,2026-11-16,Diarrhoea,1,PHC
+2,2026-11-17,Fever,1,ASHA
+3,2026-11-17,ORS sales,2,Pharmacy
+18,2026-11-17,Diarrhoea,1,PHC
+22,2026-11-17,Diarrhoea,1,ASHA
+38,2026-11-17,Diarrhoea,1,ASHA
+20,2026-11-18,Fever,1,PHC
+22,2026-11-18,Vomiting,1,ASHA
+22,2026-11-18,Diarrhoea,1,PHC
+22,2026-11-18,Diarrhoea,2,ASHA
+24,2026-11-18,Vomiting,1,ASHA
+25,2026-11-18,Diarrhoea,1,ASHA
+33,2026-11-18,ORS sales,1,Pharmacy
+3,2026-11-19,Diarrhoea,1,PHC
+22,2026-11-19,Vomiting,1,PHC
+22,2026-11-19,Diarrhoea,1,PHC
+22,2026-11-19,Fever,1,PHC
+30,2026-11-19,Diarrhoea,1,ASHA
+33,2026-11-19,Fever,1,ASHA
+14,2026-11-20,Vomiting,1,ASHA
+22,2026-11-20,Vomiting,1,ASHA
+22,2026-11-20,Diarrhoea,1,ASHA
+39,2026-11-20,Fever,1,PHC
+40,2026-11-20,Vomiting,1,ASHA
+30,2026-11-21,Vomiting,1,ASHA
+40,2026-11-21,Diarrhoea,1,ASHA
+5,2026-11-22,Diarrhoea,1,PHC
+11,2026-11-22,Diarrhoea,1,ASHA
+18,2026-11-22,ORS sales,1,Pharmacy
+23,2026-11-22,Diarrhoea,1,ASHA
+24,2026-11-22,Diarrhoea,1,PHC
+5,2026-11-23,ORS sales,1,Pharmacy
+20,2026-11-24,ORS sales,1,Pharmacy
+29,2026-11-24,Vomiting,1,ASHA
+29,2026-11-24,Diarrhoea,1,PHC
+19,2026-11-25,Fever,1,ASHA
+29,2026-11-25,Diarrhoea,1,PHC
+30,2026-11-25,Vomiting,1,ASHA
+33,2026-11-26,Diarrhoea,1,PHC
+35,2026-11-26,ORS sales,1,Pharmacy
+37,2026-11-26,Vomiting,1,PHC
+6,2026-11-27,Diarrhoea,1,PHC
+24,2026-11-27,ORS sales,1,Pharmacy
+26,2026-11-27,Fever,1,PHC
+16,2026-11-28,Diarrhoea,1,ASHA
+29,2026-11-28,Fever,1,ASHA
+29,2026-11-28,Diarrhoea,1,ASHA
+35,2026-11-28,Diarrhoea,1,ASHA
+2,2026-11-29,Diarrhoea,1,PHC
+2,2026-11-29,Vomiting,1,ASHA
+7,2026-11-29,Vomiting,1,ASHA
+8,2026-11-29,Diarrhoea,1,PHC
+15,2026-11-29,Diarrhoea,1,ASHA
+21,2026-11-29,ORS sales,1,Pharmacy
+29,2026-11-29,ORS sales,1,Pharmacy
+31,2026-11-29,Diarrhoea,1,ASHA
+4,2026-11-30,Diarrhoea,1,ASHA
+11,2026-11-30,Diarrhoea,1,ASHA
+15,2026-11-30,Diarrhoea,1,ASHA
+36,2026-11-30,Diarrhoea,1,PHC
+1,2026-12-01,Vomiting,1,ASHA
+8,2026-12-02,Vomiting,1,PHC
+8,2026-12-02,Fever,1,PHC
+22,2026-12-02,Diarrhoea,1,ASHA
+3,2026-12-03,Fever,1,PHC
+19,2026-12-03,Fever,1,PHC
+36,2026-12-03,Diarrhoea,1,PHC
+12,2026-12-04,Diarrhoea,1,PHC
+31,2026-12-04,ORS sales,1,Pharmacy
+29,2026-12-05,Diarrhoea,1,ASHA
+31,2026-12-05,Diarrhoea,1,PHC
+35,2026-12-05,Diarrhoea,1,PHC
+15,2026-12-06,Diarrhoea,1,PHC
+19,2026-12-06,Diarrhoea,1,PHC
+29,2026-12-06,ORS sales,1,Pharmacy
+29,2026-12-06,Diarrhoea,1,ASHA
+33,2026-12-06,Diarrhoea,1,ASHA
+19,2026-12-07,ORS sales,1,Pharmacy
+29,2026-12-07,ORS sales,1,Pharmacy
+33,2026-12-07,ORS sales,1,Pharmacy
+4,2026-12-08,Fever,1,ASHA
+1,2026-12-09,Diarrhoea,1,ASHA
+7,2026-12-09,Diarrhoea,1,ASHA
+19,2026-12-09,Vomiting,1,ASHA
+35,2026-12-09,ORS sales,1,Pharmacy
+2,2026-12-10,Vomiting,1,ASHA
+24,2026-12-10,Diarrhoea,1,ASHA
+31,2026-12-10,Fever,1,PHC
+32,2026-12-10,Diarrhoea,1,PHC
+35,2026-12-10,Diarrhoea,1,ASHA
+40,2026-12-10,Diarrhoea,1,ASHA
+8,2026-12-11,Vomiting,1,ASHA
+29,2026-12-11,Vomiting,1,PHC
