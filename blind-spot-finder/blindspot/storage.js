@@ -7,7 +7,7 @@ function fileStore(file) {
 }
 function restStore(url, key, table) {
  
-const base = url.replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, 'Content-Type': 'application/json' };
+const base = url.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, 'Content-Type': 'application/json' };
 
   return { kind: 'cloud database (' + new URL(url).host + ')',
     async load() {
