@@ -16,6 +16,7 @@ const base = url.replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, '
       const rows = await r.json(); return rows.length ? rows[0].data : null;
     },
     async save(db) {
+      console.log('Supabase request URL:', base + '?id=eq.1&select=data');
       const r = await fetch(base + '?on_conflict=id', { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify([{ id: 1, data: db, updated_at: new Date().toISOString() }]), signal: AbortSignal.timeout(15000) });
       if (!r.ok) throw new Error('Cloud save failed: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
