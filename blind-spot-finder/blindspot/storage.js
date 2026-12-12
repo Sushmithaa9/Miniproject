@@ -11,7 +11,8 @@ const base = url.replace(/\/+$/, '') + '/rest/v1/' + table, H = { apikey: key, '
 
   return { kind: 'cloud database (' + new URL(url).host + ')',
     async load() {
-      const r = await fetch(base + '?id=eq.1&select=data', { headers: H, signal: AbortSignal.timeout(15000) });
+    console.log('Supabase request URL:', base + '?id=eq.1&select=data');
+    const r = await fetch(base + '?id=eq.1&select=data', { headers: H, signal: AbortSignal.timeout(15000) });
       if (!r.ok) throw new Error('Cloud load failed: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
       const rows = await r.json(); return rows.length ? rows[0].data : null;
     },
