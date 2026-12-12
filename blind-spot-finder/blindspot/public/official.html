@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blind-Spot Finder: officials</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d5fd0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head>
+<body><div class="wrap"><div class="top"><h1>Blind-Spot Finder</h1><span class="sub" style="margin:0"><span id="who"></span> <button id="lo" style="padding:3px 10px">Log out</button></span></div>
+<div id="bn"></div>
+<nav class="tabs" id="tabs"><button data-t="dash" class="on">Dashboard</button><button data-t="res">Results</button><button data-t="alr" id="tA">Alerts</button><button data-t="adm">Admin</button></nav>
+
+<section id="s-dash"><div class="stat" id="kp"></div>
+<div class="card"><div class="ctl">
+<label>Space distance: <b id="vEs"></b> km<input id="es" type="range" min="0.5" max="4" step="0.25" value="2"></label>
+<label>Time window: <b id="vEt"></b> days<input id="et" type="range" min="2" max="15" value="6"></label>
+<label>Minimum cases: <b id="vMp"></b><input id="mp" type="range" min="3" max="15" value="6"></label>
+<label>Sensor coverage: <b id="vR"></b> km<input id="rr" type="range" min="1" max="5" step="0.25" value="2.5"></label>
+<label>Look-back: <b id="vD"></b> days<input id="days" type="range" min="7" max="120" value="60"></label></div></div>
+<div class="grid"><div class="card"><h2>Monitoring map</h2><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of villages, sensors, clusters and candidate zones"></svg>
+<div class="leg"><span><i style="background:var(--vil)"></i>Village</span><span><i style="background:var(--sen);border-radius:2px"></i>Sensor and range</span><span><i style="background:var(--cor)"></i>Cluster near sensor</span><span><i style="background:var(--cand)"></i>Candidate zone</span></div>
+<label style="display:flex;gap:6px;margin-top:6px"><input type="checkbox" id="cs" checked style="width:auto">Show cases</label></div>
+<div class="card"><h2>Priority zones</h2><div id="top"></div></div></div></section>
+
+<section id="s-res" class="hide"><div class="grid"><div class="card"><h2>Ranked clusters</h2><div class="tw"><table><thead><tr><th>#</th><th>Status</th><th>Cases</th><th>Per 1,000</th><th>Days</th><th>Nearest sensor</th><th>Severity</th></tr></thead><tbody id="tb"></tbody></table></div></div><div class="card" id="ev"></div></div></section>
+
+<section id="s-alr" class="hide"><div class="card"><div class="ctl"><label>High alert at severity: <b id="vHi"></b><input id="hi" type="range" min="30" max="95" value="60"></label><label>Medium alert at severity: <b id="vMd"></b><input id="md" type="range" min="10" max="90" value="35"></label></div>
+<p class="sub" style="margin:8px 0 0">New High alerts notify every contact automatically, once per zone. Use Notify now to send any alert again. Messages go out by SMS or webhook when the server has them configured, and are always recorded in the Outbox.</p></div><div id="al"></div></section>
+
+<section id="s-adm" class="hide"><p class="sub" id="stat"></p><div class="grid"><div class="card"><h2>Alert contacts</h2><div id="ct"></div>
+<div class="ctl" style="margin-top:10px"><label>Name<input id="cn"></label><label>Role<input id="cr"></label><label>Phone (+91...)<input id="cp"></label><label>Email<input id="ce" type="email"></label></div><div class="row"><button id="cadd">Add contact</button></div></div>
+<div class="card"><h2>Field worker accounts</h2><div id="us"></div>
+<div class="ctl" style="margin-top:10px"><label>Username<input id="un" autocapitalize="none"></label><label>Password<input id="up" type="text"></label><label>Name<input id="uf"></label><label>Channel<select id="uc"><option>ASHA</option><option>PHC</option><option>Pharmacy</option></select></label></div><div class="row"><button id="uadd">Create account</button></div></div></div>
+<div class="card" style="margin-top:14px"><h2>Outbox (latest 50 notifications)</h2><div class="tw" id="ob"></div></div></section>
+<p class="sub" style="margin-top:14px">Decision support only. A health cluster is a signal, not proof of contamination. Field water testing confirms it.</p></div><div id="toast" role="status"></div>
+<script src="common.js"></script><script>
+const me=guard('official'),STAT=['New','Notified','Field team sent','Confirmed','False alarm'],P={es:2,et:6,mp:6,rr:2.5,hi:60,md:35,days:60};
+let D=null,sel=0,tab='dash',tm;
+const fmt=o=>Object.entries(o).map(([a,b])=>a+' '+b).join(', ');
+async function refresh(){try{D=await api('/analysis?'+new URLSearchParams(P));if(sel>=D.clusters.length)sel=0;render()}catch(e){toast(e.message)}}
+function draw(){const K=360/D.ext,X=v=>20+v*K;let s='';
+D.vil.forEach(v=>s+=`<circle cx="${X(v.x)}" cy="${X(v.y)}" r="${2+v.pop/1000*1.1}" fill="var(--vil)"><title>${esc(v.name)}, population ${v.pop}</title></circle>`);
+if($('cs').checked)D.pts.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${X(p[1])}" r="1" fill="var(--cand)" opacity=".28"/>`);
+D.sen.forEach(q=>s+=`<circle cx="${X(q.x)}" cy="${X(q.y)}" r="${P.rr*K}" fill="var(--sen)" opacity=".07" stroke="var(--sen)" stroke-dasharray="3 3" stroke-width=".8"/><rect x="${X(q.x)-4}" y="${X(q.y)-4}" width="8" height="8" fill="var(--sen)"><title>${esc(q.name)}</title></rect>`);
+D.clusters.forEach((c,i)=>{const col=c.cand?'var(--cand)':'var(--cor)',on=i===sel;s+=`<g data-m="${i}" style="cursor:pointer"><circle cx="${X(c.x)}" cy="${X(c.y)}" r="${Math.max(11,c.spread*K*1.4)}" fill="${col}" fill-opacity="${on?.3:.14}" stroke="${col}" stroke-width="${on?3:1.6}"/>${c.cand?`<text x="${X(c.x)}" y="${X(c.y)+4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tx)">${c.rank}</text>`:''}</g>`});
+$('map').innerHTML=s}
+function ev(c){return c?`<h2>${c.cand?`Why zone ${c.rank} is a candidate`:'Why this cluster is corroborating'}</h2><p>${c.n} cases within ${c.span+1} days, ${c.dens.toFixed(1)} per 1,000 residents (${c.pop.toLocaleString()} people within 2 km). Tightness ${c.tight.toFixed(2)}, severity ${c.sev.toFixed(0)}/100.</p><p>${c.cand?`Nearest sensor is ${c.ns.toFixed(1)} km away, beyond the ${P.rr} km coverage, so no sensor could have seen this. <b>Test water here or place the next sensor here.</b>`:`A sensor is ${c.ns.toFixed(1)} km away, inside coverage. This supports what the network already monitors.`}</p><p class="sub">Villages: ${esc(c.vn.join(', '))}. Symptoms: ${esc(fmt(c.sy))}. Channels: ${esc(fmt(c.ch))}.</p>`:'<p class="sub">No clusters at these settings. Lower the minimum cases or widen the windows.</p>'}
+function render(){const A=D.alerts,open=A.filter(a=>a.lv!=='Watch'&&a.status==='New'),hi=A.filter(a=>a.lv==='High'&&a.status==='New');
+$('vEs').textContent=P.es;$('vEt').textContent=P.et;$('vMp').textContent=P.mp;$('vR').textContent=P.rr;$('vD').textContent=P.days;$('vHi').textContent=P.hi;$('vMd').textContent=P.md;
+$('bn').innerHTML=hi.length?`<div class="banner hi">${hi.length} high-priority alert${hi.length>1?'s':''} need action. Open the Alerts tab.</div>`:'';
+$('tA').textContent='Alerts'+(open.length?` (${open.length})`:'');
+$('kp').innerHTML=[[D.stats.reports,'reports in window'],[D.stats.cases,'cases counted'],[D.vil.length,'villages'],[D.sen.length,'sensors'],[A.length,'candidate zones'],[hi.length,'high alerts open']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('');
+$('top').innerHTML=A.length?A.slice(0,4).map(a=>`<p><span class="tag ${a.lv}">${a.lv}</span> <b>Zone ${a.rank}</b>, ${esc(a.vn[0]||'unlisted area')}: ${a.n} cases, severity ${a.sev.toFixed(0)}, ${esc(a.status)}</p>`).join(''):'<p class="sub">No candidate zones. No unusual clusters outside sensor coverage.</p>';
+draw();const mx=Math.max(1,...D.clusters.map(c=>c.sev));
+$('tb').innerHTML=D.clusters.length?D.clusters.map((c,i)=>`<tr data-sel="${i}" tabindex="0" class="${i===sel?'sel':''}"><td>${c.cand?c.rank:'-'}</td><td><span class="tag ${c.cand?'c':''}">${c.cand?'Candidate':'Corroborating'}</span></td><td>${c.n}</td><td>${c.dens.toFixed(1)}</td><td>${c.span+1}</td><td>${c.ns.toFixed(1)} km</td><td><div class="bar"><div style="width:${c.sev/mx*100}%"></div></div></td></tr>`).join(''):'<tr><td colspan="7">No clusters found.</td></tr>';
+$('ev').innerHTML=ev(D.clusters[sel]);
+$('al').innerHTML=A.length?A.map(a=>`<div class="card al ${a.lv}"><div class="row" style="margin:0 0 8px"><span class="tag ${a.lv}">${a.lv}</span><b>Zone ${a.rank}: near ${esc(a.vn.join(', ')||'unlisted area')}</b>${a.notified?'<span class="sub" style="margin:0">notified</span>':''}<label style="margin-left:auto;display:flex;gap:6px;align-items:center">Status<select data-st="${a.key}">${STAT.map(x=>`<option${x===a.status?' selected':''}>${x}</option>`).join('')}</select></label></div><textarea readonly rows="7" id="m-${a.key}">${esc(a.msg)}</textarea><div class="row"><button class="pri" data-nt="${a.key}">Notify now</button><button data-cp="${a.key}">Copy message</button></div></div>`).join(''):'<div class="card"><p class="sub" style="margin:0">No alerts. Nothing unusual outside sensor coverage.</p></div>'}
+async function admin(){try{const[c,u,o,s]=await Promise.all([api('/contacts'),api('/users'),api('/outbox'),api('/status')]);
+$('stat').innerHTML='Storage: <b>'+esc(s.storage)+'</b>'+(s.lastSaved?' \u00b7 last saved '+esc(new Date(s.lastSaved).toLocaleString()):'')+' \u00b7 '+s.reports+' report rows'+(s.lastError?' \u00b7 <span class="err">save error: '+esc(s.lastError)+'</span>':'');
+$('ct').innerHTML=c.map((x,i)=>`<p style="margin:4px 0"><b>${esc(x.name)}</b>, ${esc(x.role)}<br><span class="sub">${esc(x.phone)} ${esc(x.email)}</span> <button data-rc="${i}" style="padding:1px 8px">Remove</button></p>`).join('')||'<p class="sub">No contacts. Add one so alerts have recipients.</p>';
+$('us').innerHTML=u.map(x=>`<p style="margin:4px 0"><b>${esc(x.name)}</b> (${esc(x.username)}, ${esc(x.channel)}) <button data-ru="${esc(x.username)}" style="padding:1px 8px">Remove</button></p>`).join('')||'<p class="sub">No field accounts.</p>';
+$('ob').innerHTML=o.length?`<table><thead><tr><th>Time</th><th>To</th><th>Level</th><th>Zone</th><th>Result</th></tr></thead><tbody>${o.map(x=>`<tr><td>${esc(new Date(x.t).toLocaleString())}</td><td>${esc(x.to)}</td><td>${esc(x.level)}</td><td>${esc(x.zone)}</td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">Nothing sent yet.</p>'}catch(e){toast(e.message)}}
+function go(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['dash','res','alr','adm'].forEach(x=>$('s-'+x).classList.toggle('hide',x!==t));if(t==='adm')admin()}
+const add=async(path,ids,extra)=>{try{await api(path,{method:'POST',body:extra()});ids.forEach(i=>$(i).value='');admin()}catch(e){toast(e.message)}};
+document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);let b;
+if(b=g('[data-t]'))go(b.dataset.t);
+if(b=g('[data-m]')){sel=+b.dataset.m;render();go('res')}
+if(b=g('[data-sel]')){sel=+b.dataset.sel;render()}
+if(b=g('[data-cp]')){const t=$('m-'+b.dataset.cp);t.select();try{await navigator.clipboard.writeText(t.value)}catch(x){try{document.execCommand('copy')}catch(y){}}b.textContent='Copied'}
+if(b=g('[data-nt]')){b.disabled=true;try{const r=await api('/alerts/notify',{method:'POST',body:{key:b.dataset.nt,P}});toast('Sent to '+r.sent+' contact(s). See Outbox.');refresh()}catch(x){toast(x.message);b.disabled=false}}
+if(b=g('[data-rc]')){await api('/contacts/'+b.dataset.rc,{method:'DELETE'});admin()}
+if(b=g('[data-ru]')){await api('/users/'+b.dataset.ru,{method:'DELETE'});admin()}});
+document.addEventListener('change',async e=>{const k=e.target.dataset.st;if(k){try{await api('/alerts/status',{method:'POST',body:{key:k,status:e.target.value}});refresh()}catch(x){toast(x.message)}}});
+['es','et','mp','rr','hi','md','days'].forEach(i=>$(i).oninput=()=>{P[i]=+$(i).value;clearTimeout(tm);tm=setTimeout(refresh,250)});
+$('cs').onchange=()=>D&&draw();$('lo').onclick=logout;
+$('cadd').onclick=()=>add('/contacts',['cn','cr','cp','ce'],()=>({name:$('cn').value,role:$('cr').value,phone:$('cp').value,email:$('ce').value}));
+$('uadd').onclick=()=>add('/users',['un','up','uf'],()=>({username:$('un').value,password:$('up').value,name:$('uf').value,channel:$('uc').value}));
+if(me){$('who').textContent=me.name;refresh();setInterval(()=>{if(tab!=='adm'&&document.visibilityState==='visible')refresh()},30000)}
+</script></body></html>

@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint > pick your GitHub repository. Render reads this file and creates the web service.
+services:
+  - type: web
+    name: blind-spot-finder
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL          # Project URL from Supabase > Project Settings > API
+        sync: false
+      - key: SUPABASE_KEY          # the secret service_role key (never share or commit it)
+        sync: false
+      - key: OFFICER_PASSWORD      # password for the first official account, officer1
+        sync: false

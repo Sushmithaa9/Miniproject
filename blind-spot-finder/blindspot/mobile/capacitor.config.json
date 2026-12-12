@@ -1,0 +1,6 @@
+{
+  "appId": "in.edu.blindspotfinder",
+  "appName": "Blind-Spot Finder",
+  "webDir": "../public",
+  "server": { "url": "https://YOUR-DEPLOYED-ADDRESS", "cleartext": false }
+}

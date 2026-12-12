@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blind-Spot Finder: sign in</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d5fd0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head>
+<body><div class="wrap narrow"><h1>Blind-Spot Finder</h1>
+<p class="sub">Water contamination early warning for villages without sensors. Sign in with the account given to you.</p>
+<form class="card" id="f"><label>Username<input id="u" autocomplete="username" autocapitalize="none" required></label><label style="margin-top:10px">Password<input id="p" type="password" autocomplete="current-password" required></label>
+<div class="row"><button class="pri big" type="submit">Sign in</button></div><p id="m" class="err" role="alert"></p></form>
+<p class="sub">Install this as an app: on Android tap Install app (or the browser menu, then Install app). On iPhone tap Share, then Add to Home Screen.</p>
+<p class="sub">ASHA workers, PHC staff and pharmacies enter case counts. District officials see the map, ranked zones and alerts.</p></div>
+<script src="common.js"></script><script>
+let u=null;try{u=JSON.parse(localStorage.getItem('user'))}catch(e){}
+if(u&&localStorage.getItem('tok'))location.href=u.role==='official'?'/official.html':'/asha.html';
+$('f').onsubmit=async e=>{e.preventDefault();$('m').textContent='';try{const r=await api('/login',{method:'POST',body:{username:$('u').value,password:$('p').value}});
+localStorage.setItem('tok',r.token);localStorage.setItem('user',JSON.stringify(r.user));location.href=r.user.role==='official'?'/official.html':'/asha.html'}catch(x){$('m').textContent=x.message}};
+</script></body></html>

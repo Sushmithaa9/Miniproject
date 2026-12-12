@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Report cases</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d5fd0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head>
+<body><div class="wrap narrow"><div class="top"><h1 id="t"></h1><span><button id="lg" style="padding:3px 10px"></button> <button id="ls" style="padding:3px 10px">EN / தமிழ்</button></span></div>
+<p class="sub" id="who"></p><div id="q"></div>
+<form class="card" id="f"><label id="lv">Village<select id="v" required></select></label>
+<label style="margin-top:10px" id="ld">Date<input type="date" id="d" required></label>
+<label style="margin-top:10px" id="lsy">Symptom</label><div class="sy" id="sy"></div>
+<label style="margin-top:10px" id="lc">Number of cases</label>
+<div class="cnt"><button type="button" id="mi" aria-label="Less">-</button><input id="n" type="number" min="1" max="200" value="1" inputmode="numeric"><button type="button" id="pl" aria-label="More">+</button></div>
+<div class="row"><button class="pri big" id="go" type="submit"></button></div><p class="sub" id="pv" style="margin-top:8px"></p></form>
+<div class="card"><h2 id="rh"></h2><div id="rl"></div></div></div><div id="toast" role="status"></div>
+<script src="common.js"></script><script>
+const me=guard('asha'),SY=['Diarrhoea','Vomiting','Fever','ORS/anti-diarrhoeal sales'];
+const L={en:{t:'Report cases',lv:'Village',ld:'Date',ls:'Symptom',lc:'Number of cases',go:'Submit report',rh:'Your recent reports',lg:'Log out',pv:'Enter totals only. Never enter names or addresses.',ok:'Report sent. Thank you.',off:'No network. Saved on this phone and will send automatically.',none:'No reports yet.',q:' report(s) waiting to send',
+ s:['Diarrhoea','Vomiting','Fever','ORS / anti-diarrhoeal sales']},
+ ta:{t:'நோய் அறிக்கை',lv:'கிராமம்',ld:'தேதி',ls:'அறிகுறி',lc:'வழக்குகளின் எண்ணிக்கை',go:'அறிக்கையை அனுப்பு',rh:'சமீபத்திய அறிக்கைகள்',lg:'வெளியேறு',pv:'எண்ணிக்கை மட்டும் உள்ளிடவும். பெயர் அல்லது முகவரி வேண்டாம்.',ok:'அறிக்கை அனுப்பப்பட்டது. நன்றி.',off:'இணைப்பு இல்லை. தொலைபேசியில் சேமிக்கப்பட்டது; தானாக அனுப்பப்படும்.',none:'இன்னும் அறிக்கைகள் இல்லை.',q:' அறிக்கை(கள்) அனுப்ப காத்திருக்கின்றன',
+ s:['வயிற்றுப்போக்கு','வாந்தி','காய்ச்சல்','ORS / வயிற்றுப்போக்கு மருந்து விற்பனை']}};
+let lang=localStorage.getItem('lang')||'en',sym=SY[0];
+const T=()=>L[lang],Q=()=>{try{return JSON.parse(localStorage.getItem('queue')||'[]')}catch(e){return[]}};
+function ui(){const t=T();$('t').textContent=t.t;$('lv').firstChild.textContent=t.lv;$('ld').firstChild.textContent=t.ld;$('lsy').textContent=t.ls;$('lc').textContent=t.lc;$('go').textContent=t.go;$('rh').textContent=t.rh;$('lg').textContent=t.lg;$('pv').textContent=t.pv;
+$('who').textContent=me.name+' ('+me.channel+')';
+$('sy').innerHTML=SY.map((s,i)=>`<button type="button" data-s="${esc(s)}" class="${s===sym?'on':''}">${esc(t.s[i])}</button>`).join('');
+const q=Q();$('q').innerHTML=q.length?`<div class="banner">${q.length}${t.q}</div>`:''}
+async function flush(){let q=Q();while(q.length){try{await api('/reports',{method:'POST',body:q[0]});q.shift();localStorage.setItem('queue',JSON.stringify(q))}catch(e){if(e instanceof TypeError)break;q.shift();localStorage.setItem('queue',JSON.stringify(q))}}ui();recent()}
+async function recent(){try{const r=await api('/reports/mine');$('rl').innerHTML=r.length?'<table><tbody>'+r.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.village)}</td><td>${esc(x.symptom)}</td><td><b>${x.cases}</b></td></tr>`).join('')+'</tbody></table>':`<p class="sub">${T().none}</p>`}catch(e){}}
+$('sy').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sym=b.dataset.s;ui()}};
+$('mi').onclick=()=>$('n').value=Math.max(1,+$('n').value-1);$('pl').onclick=()=>$('n').value=Math.min(200,+$('n').value+1);
+$('lg').onclick=logout;$('ls').onclick=()=>{lang=lang==='en'?'ta':'en';localStorage.setItem('lang',lang);ui()};
+$('f').onsubmit=async e=>{e.preventDefault();const b={villageId:+$('v').value,date:$('d').value,symptom:sym,cases:+$('n').value};
+try{await api('/reports',{method:'POST',body:b});toast(T().ok);$('n').value=1;recent()}catch(x){if(x instanceof TypeError){localStorage.setItem('queue',JSON.stringify([...Q(),b]));toast(T().off);ui()}else toast(x.message)}};
+addEventListener('online',flush);
+if(me)(async()=>{$('d').value=iso(Date.now());$('d').max=iso(Date.now());$('d').min=iso(Date.now()-30*864e5);
+try{const v=await api('/villages');$('v').innerHTML=v.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');localStorage.setItem('vl',JSON.stringify(v))}catch(e){const v=JSON.parse(localStorage.getItem('vl')||'[]');$('v').innerHTML=v.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
+ui();flush()})();
+</script></body></html>
