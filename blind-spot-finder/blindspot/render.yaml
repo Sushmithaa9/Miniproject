@@ -2,6 +2,7 @@
 services:
   - type: web
     name: blind-spot-finder
+    rootDir: blind-spot-finder/blindspot
     runtime: node
     plan: free
     buildCommand: npm install
