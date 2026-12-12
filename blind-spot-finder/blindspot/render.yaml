@@ -7,9 +7,11 @@ services:
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /healthz
+   
     envVars:
       - key: NODE_ENV
         value: production
+      - fromGroup: blind-spot-finder-env
       - key: SUPABASE_URL          # Project URL from Supabase > Project Settings > API
         sync: false
       - key: SUPABASE_KEY          # the secret service_role key (never share or commit it)
